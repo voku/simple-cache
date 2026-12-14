@@ -116,8 +116,33 @@ abstract class AdapterFileAbstract implements iAdapter
      */
     protected function deleteFile($cacheFileWithPath): bool
     {
-        if (\is_file($cacheFileWithPath)) {
-            return \unlink($cacheFileWithPath);
+        // No is_file() pre-check: another process can delete the same file between the check and
+        // unlink() (e.g. two requests expiring the same entry), which used to raise a warning.
+        $unlinkWarning = null;
+        \set_error_handler(static function (int $errno, string $errstr) use (&$unlinkWarning): bool {
+            $unlinkWarning = $errstr;
+
+            return true;
+        });
+        try {
+            $deleted = \unlink($cacheFileWithPath);
+        } finally {
+            \restore_error_handler();
+        }
+
+        if ($deleted) {
+            return true;
+        }
+
+        // Already gone (or never existed): same result as before, but without a warning.
+        \clearstatcache(true, $cacheFileWithPath);
+        if (!\is_file($cacheFileWithPath)) {
+            return false;
+        }
+
+        // The file is still there, so this is a real failure (e.g. permissions): keep reporting it.
+        if ($unlinkWarning !== null) {
+            \trigger_error($unlinkWarning, \E_USER_WARNING);
         }
 
         return false;
