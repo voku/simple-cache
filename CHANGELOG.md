@@ -1,3 +1,8 @@
+# Changelog 6.1.1 (2026-12-14)
+
+- fix race condition in file-based adapters (`AdapterFileSimple`, `AdapterFile`, `AdapterOpCache`): no more `unlink(): No such file or directory` warning when a concurrent process already removed the same cache file (e.g. two requests expiring the same entry)
+- real delete failures (e.g. missing permissions) are still reported, now as `E_USER_WARNING` instead of `E_WARNING`
+
 # Changelog 6.1.0 (2026-04-24)
 
 - add `removeItems(pattern)` for regex-based granular cache invalidation
