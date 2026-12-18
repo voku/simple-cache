@@ -1,3 +1,7 @@
+# Changelog 6.1.2 (2026-12-18)
+
+- fix: the Composer dist archive no longer ships "infection.json.dist", "phpstan.neon" and "renovate.json"
+
 # Changelog 6.1.1 (2026-12-14)
 
 - fix race condition in file-based adapters (`AdapterFileSimple`, `AdapterFile`, `AdapterOpCache`): no more `unlink(): No such file or directory` warning when a concurrent process already removed the same cache file (e.g. two requests expiring the same entry)

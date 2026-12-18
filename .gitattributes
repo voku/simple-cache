@@ -10,3 +10,6 @@
 /.travis.yml export-ignore
 /phpcs.php_cs export-ignore
 /phpunit.xml export-ignore
+/infection.json.dist export-ignore
+/phpstan.neon export-ignore
+/renovate.json export-ignore
