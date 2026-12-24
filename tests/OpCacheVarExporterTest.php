@@ -224,6 +224,7 @@ final class OpCacheVarExporterTest extends \PHPUnit\Framework\TestCase
     /**
      * @before
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     protected function setUpThanksForNothing()
     {
         $this->adapter = new AdapterOpCache();

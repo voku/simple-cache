@@ -131,10 +131,11 @@ final class CacheAutoInitTest extends \PHPUnit\Framework\TestCase
     /**
      * @before
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     protected function setUpThanksForNothing()
     {
         $this->cache = new Cache(null, null, false, true);
 
-        $this->cache->setPrefix(static::class . ':' . $this->getName(false) . ':');
+        $this->cache->setPrefix(static::class . ':' . (\method_exists($this, 'name') ? $this->name() : $this->getName(false)) . ':');
     }
 }

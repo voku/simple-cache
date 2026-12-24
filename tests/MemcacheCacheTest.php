@@ -128,6 +128,7 @@ final class MemcacheCacheTest extends \PHPUnit\Framework\TestCase
     /**
      * @before
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     protected function setUpThanksForNothing()
     {
         $memcache = null;

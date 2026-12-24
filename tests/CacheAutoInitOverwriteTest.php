@@ -129,6 +129,7 @@ final class CacheAutoInitOverwriteTest extends \PHPUnit\Framework\TestCase
     /**
      * @before
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     protected function setUpThanksForNothing()
     {
         $cacheManager = new \voku\cache\CacheAdapterAutoManager();
@@ -158,6 +159,6 @@ final class CacheAutoInitOverwriteTest extends \PHPUnit\Framework\TestCase
             true
         );
 
-        $this->cache->setPrefix(static::class . ':' . $this->getName(false) . ':');
+        $this->cache->setPrefix(static::class . ':' . (\method_exists($this, 'name') ? $this->name() : $this->getName(false)) . ':');
     }
 }
