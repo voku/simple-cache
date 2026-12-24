@@ -217,6 +217,7 @@ final class CachePsr16Test extends \PHPUnit\Framework\TestCase
     /**
      * @before
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     protected function setUpThanksForNothing()
     {
         if (\method_exists($this, 'createMock')) {

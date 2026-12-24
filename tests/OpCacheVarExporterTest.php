@@ -47,6 +47,7 @@ final class OpCacheVarExporterTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testSetItem
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testSetItem')]
     public function testGetItem()
     {
         for ($i = 0; $i <= 20; $i++) {
@@ -61,6 +62,7 @@ final class OpCacheVarExporterTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testSetItem
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testSetItem')]
     public function testExistsItem()
     {
         $return = $this->cache->existsItem('2571_519ä#-`9de.foo::bar');
@@ -222,6 +224,7 @@ final class OpCacheVarExporterTest extends \PHPUnit\Framework\TestCase
     /**
      * @before
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     protected function setUpThanksForNothing()
     {
         $this->adapter = new AdapterOpCache();

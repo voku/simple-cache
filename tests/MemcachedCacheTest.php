@@ -109,6 +109,7 @@ final class MemcachedCacheTest extends \PHPUnit\Framework\TestCase
     /**
      * @before
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     protected function setUpThanksForNothing()
     {
         if (\extension_loaded('memcached')) {

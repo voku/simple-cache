@@ -134,6 +134,7 @@ final class CachePsr16ArrayTest extends \PHPUnit\Framework\TestCase
     /**
      * @before
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     protected function setUpThanksForNothing()
     {
         $this->cache = new CachePsr16(new AdapterArray(), new SerializerDefault(), false, true);

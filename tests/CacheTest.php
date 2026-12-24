@@ -49,7 +49,7 @@ final class CacheTest extends \PHPUnit\Framework\TestCase
         $this->adapter->expects(static::once())
                   ->method('get')
                   ->with(static::equalTo($key))
-                  ->will(static::returnValue(false));
+                  ->willReturn(false);
 
         $actual = $this->cache->getItem($key);
 
@@ -64,12 +64,12 @@ final class CacheTest extends \PHPUnit\Framework\TestCase
         $this->adapter->expects(static::once())
                   ->method('get')
                   ->with(static::equalTo($key))
-                  ->will(static::returnValue($expected));
+                  ->willReturn($expected);
 
         $this->serializer->expects(static::once())
                      ->method('unserialize')
                      ->with(static::equalTo($expected))
-                     ->will(static::returnValue($expected));
+                     ->willReturn($expected);
 
         $actual = $this->cache->getItem($key);
 
@@ -84,7 +84,7 @@ final class CacheTest extends \PHPUnit\Framework\TestCase
         $this->serializer->expects(static::once())
                      ->method('serialize')
                      ->with(static::equalTo($value))
-                     ->will(static::returnValue($value));
+                     ->willReturn($value);
 
         $this->adapter->expects(static::once())
                   ->method('setExpired')
@@ -102,7 +102,7 @@ final class CacheTest extends \PHPUnit\Framework\TestCase
         $this->serializer->expects(static::once())
                      ->method('serialize')
                      ->with(static::equalTo($value))
-                     ->will(static::returnValue($value));
+                     ->willReturn($value);
 
         $this->adapter->expects(static::once())
                   ->method('setExpired')
@@ -122,7 +122,7 @@ final class CacheTest extends \PHPUnit\Framework\TestCase
         $this->serializer->expects(static::once())
                      ->method('serialize')
                      ->with(static::equalTo($value))
-                     ->will(static::returnValue($value));
+                     ->willReturn($value);
 
         $this->adapter->expects(static::once())
                   ->method('setExpired')
@@ -288,6 +288,7 @@ final class CacheTest extends \PHPUnit\Framework\TestCase
     /**
      * @before
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     protected function setUpThanksForNothing()
     {
         $this->adapter = $this->createMock('voku\cache\AdapterApc');
